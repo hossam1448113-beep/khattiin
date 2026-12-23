@@ -1,0 +1,20 @@
+name: Unzip site
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip site to repo root
+        run: |
+          if [ ! -f khattiin-site.zip ]; then echo "no zip"; exit 0; fi
+          unzip -o khattiin-site.zip
+          cp -a khattiin-site/. .
+          rm -rf khattiin-site khattiin-site.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unzip site contents" || exit 0
+          git push
