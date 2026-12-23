@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطِّين — تعلّم كتابة الحروف العربية بالنسخ والرقعة</title>
+<meta name="description" content="تعلّم كتابة الحروف العربية بخطي النسخ والرقعة بترتيب الخطوات الصحيح: شاهد، تتبّع، اكتب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">خ</span><div><h1>خطِّين</h1><p>اكتب الحرف صح… من أول خطوة</p></div></div>
+  <div class="script-toggle" role="tablist" aria-label="اختر الخط">
+    <button id="btn-naskh" class="on" role="tab" aria-selected="true">خط النسخ</button>
+    <button id="btn-ruqaa" role="tab" aria-selected="false">خط الرقعة</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>تعلّم الحروف العربية <span id="hero-script">بالنسخ</span></h2>
+    <p>كل حرف بترتيب خطواته الصحيح كما في كتيّبات «الخطّاط»: نبدأ جسم الحرف، ثم نضع النقط في وقتها، ثم نشاهد ونتتبّع ونكتب.</p>
+    <div class="progress-wrap"><span id="progress-label">أنجزت ٠ من ٢٩ حرفًا</span><div class="bar"><i id="progress-bar"></i></div></div>
+  </section>
+
+  <section aria-label="الحروف">
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="lesson" class="lesson" hidden>
+    <button id="close-lesson" class="close" aria-label="إغلاق الدرس">✕</button>
+    <div class="lesson-head">
+      <div id="big-letter" class="big-letter">ب</div>
+      <div>
+        <h3 id="lesson-title">حرف الباء</h3>
+        <p id="lesson-dots" class="dots-note"></p>
+        <button id="speak" class="btn gold">🔊 اسمع اسم الحرف والمثال</button>
+        <button id="done" class="btn">⭐ أنجزت هذا الحرف</button>
+      </div>
+    </div>
+
+    <div class="forms" id="forms" aria-label="أشكال الحرف"></div>
+
+    <nav class="tabs" role="tablist">
+      <button data-tab="watch" class="on">👀 شاهد</button>
+      <button data-tab="trace">✏️ تتبّع</button>
+      <button data-tab="write">🖊️ اكتب</button>
+      <button data-tab="examples">📖 أمثلة</button>
+      <button data-tab="test">🏆 اختبار ودرجة</button>
+    </nav>
+
+    <div class="brush" aria-label="إعدادات الفرشاة">
+      <label>حجم الفرشاة <b id="brush-size-val">14</b>
+        <input type="range" id="brush-size" min="2" max="90" value="14"></label>
+      <div class="swatches" id="swatches"></div>
+      <label>لون مخصص <input type="color" id="brush-color" value="#17452b"></label>
+      <label>الشفافية <b id="brush-opacity-val">100٪</b>
+        <input type="range" id="brush-opacity" min="10" max="100" value="100"></label>
+      <label>شكل السن
+        <select id="brush-shape"><option value="round">دائري</option><option value="square">مربع (قلم خطاط)</option><option value="flat">مسطّح مائل</option></select></label>
+      <button class="btn" id="eraser">🧽 ممحاة</button>
+      <button class="btn" id="undo">↩️ تراجع</button>
+      <span id="brush-preview" aria-hidden="true"></span>
+    </div>
+
+    <div id="tab-watch" class="panel">
+      <div class="stage">
+        <img id="watch-img" alt="صورة الحرف النهائية">
+        <div id="watch-glyph" class="watch-glyph"></div>
+        <div class="baseline"></div>
+      </div>
+      <ol id="steps" class="steps"></ol>
+      <button id="replay" class="btn gold">▶️ إعادة المشاهدة خطوة بخطوة</button>
+      <p class="hint">تابع الأرقام: كل خطوة تظهر في وقتها، والنقط توضع بعد اكتمال جسم الحرف.</p>
+    </div>
+
+    <div id="tab-trace" class="panel" hidden>
+      <div class="stage canvas-stage">
+        <div id="trace-glyph" class="trace-glyph"></div>
+        <canvas id="trace-canvas" width="900" height="900"></canvas>
+        <div class="baseline"></div>
+      </div>
+      <div class="tools">
+        <button class="btn" data-clear="trace-canvas">🧹 مسح</button>
+        <button class="btn gold" data-grade="trace-canvas">🏆 قيّم تتبّعي</button>
+      </div>
+      <p class="hint">مرّر إصبعك أو القلم فوق الحرف الباهت بنفس ترتيب الخطوات.</p>
+    </div>
+
+    <div id="tab-write" class="panel" hidden>
+      <div class="stage canvas-stage lined">
+        <canvas id="write-canvas" width="900" height="900"></canvas>
+        <div class="baseline"></div>
+      </div>
+      <div class="tools">
+        <button class="btn" data-clear="write-canvas">🧹 مسح</button>
+        <button class="btn gold" id="show-answer">👁️ أظهر الحرف للمقارنة</button>
+        <button class="btn gold" data-grade="write-canvas">🏆 قيّم كتابتي</button>
+      </div>
+      <p class="hint">اكتب الحرف وحدك على السطر، ثم قارن بالنموذج أو اطلب درجتك.</p>
+    </div>
+
+    <div id="tab-test" class="panel" hidden>
+      <p class="hint">اختبار دقيق: اكتب الحرف من ذاكرتك دون نموذج، وستحصل على درجة من ١٠٠
+      (تغطية جسم الحرف + الدقة داخل حدوده + موضع النقط) بحسب خط <b id="test-script">النسخ</b>.</p>
+      <div class="stage canvas-stage lined">
+        <canvas id="test-canvas" width="900" height="900"></canvas>
+        <div class="baseline"></div>
+      </div>
+      <div class="tools">
+        <button class="btn" data-clear="test-canvas">🧹 مسح</button>
+        <button class="btn gold" data-grade="test-canvas">🏆 احسب درجتي</button>
+      </div>
+      <div id="grade-result" class="grade" hidden></div>
+    </div>
+
+    <div id="tab-examples" class="panel" hidden>
+      <div id="examples" class="examples"></div>
+    </div>
+  </section>
+</main>
+
+<footer>خطِّين — مرجع ترتيب الخطوات: كتيّبا «الخطّاط» للنسخ والرقعة · النقط بعد الجسم دائمًا · صوت واحد موحّد لكل الحروف</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
